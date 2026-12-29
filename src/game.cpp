@@ -101,13 +101,23 @@ const Sprite* Game::get_idle_sprite(int tick) const {
     return assets_.sp_walking.get(nm);
 }
 
+DifficultyTier Game::resolved_tier(GameScreen world) const {
+    if (tier_mode_ == 1) return DifficultyTier::TIER1_4BTN;
+    if (tier_mode_ == 2) return DifficultyTier::TIER2_8BTN;
+    if (tier_mode_ == 3) return DifficultyTier::TIER3_12BTN;
+    if (world == GameScreen::WORLD_UNDERWATER) return DifficultyTier::TIER2_8BTN;
+    if (world == GameScreen::WORLD_CASTLE)     return DifficultyTier::TIER3_12BTN;
+    if (world == GameScreen::PRACTICE)         return practice_tier_;
+    return DifficultyTier::TIER1_4BTN;
+}
+
 void Game::jump_to_screen(GameScreen scr) {
     paused_ = false;
     timer_ = 0.0f;
-    if (scr == GameScreen::WORLD_OUTSIDE)         start_world(GameScreen::WORLD_OUTSIDE, DifficultyTier::TIER1_4BTN, "HLETTERS.LEE");
-    else if (scr == GameScreen::WORLD_UNDERWATER) start_world(GameScreen::WORLD_UNDERWATER, DifficultyTier::TIER2_8BTN, "BWORDS.LEE");
-    else if (scr == GameScreen::WORLD_CASTLE)     start_world(GameScreen::WORLD_CASTLE, DifficultyTier::TIER3_12BTN, "SLETTERS.LEE");
-    else if (scr == GameScreen::PRACTICE)         start_world(GameScreen::PRACTICE, active_tier_, "HWORDS.LEE");
+    if (scr == GameScreen::WORLD_OUTSIDE)         start_world(GameScreen::WORLD_OUTSIDE, resolved_tier(GameScreen::WORLD_OUTSIDE), "HLETTERS.LEE");
+    else if (scr == GameScreen::WORLD_UNDERWATER) start_world(GameScreen::WORLD_UNDERWATER, resolved_tier(GameScreen::WORLD_UNDERWATER), "BWORDS.LEE");
+    else if (scr == GameScreen::WORLD_CASTLE)     start_world(GameScreen::WORLD_CASTLE, resolved_tier(GameScreen::WORLD_CASTLE), "SLETTERS.LEE");
+    else if (scr == GameScreen::PRACTICE)         start_world(GameScreen::PRACTICE, resolved_tier(GameScreen::PRACTICE), "HWORDS.LEE");
     else {
         screen_ = scr;
         if (scr == GameScreen::MAIN_MENU) audio_.play_bgm(&assets_.bgm_menu, true);
@@ -303,10 +313,10 @@ void Game::update(const InputState& in, float dt) {
                         in.pointer_y >= r.y && in.pointer_y < r.y + r.h) {
                         menu_sel_ = i;
                         audio_.play_sfx(&assets_.sfx_click);
-                        if (menu_sel_ == 0) start_world(GameScreen::WORLD_OUTSIDE, DifficultyTier::TIER1_4BTN, "HLETTERS.LEE");
-                        else if (menu_sel_ == 1) start_world(GameScreen::WORLD_UNDERWATER, DifficultyTier::TIER2_8BTN, "BWORDS.LEE");
-                        else if (menu_sel_ == 2) start_world(GameScreen::WORLD_CASTLE, DifficultyTier::TIER3_12BTN, "SLETTERS.LEE");
-                        else if (menu_sel_ == 3) start_world(GameScreen::PRACTICE, active_tier_, "HWORDS.LEE");
+                        if (menu_sel_ == 0) start_world(GameScreen::WORLD_OUTSIDE, resolved_tier(GameScreen::WORLD_OUTSIDE), "HLETTERS.LEE");
+                        else if (menu_sel_ == 1) start_world(GameScreen::WORLD_UNDERWATER, resolved_tier(GameScreen::WORLD_UNDERWATER), "BWORDS.LEE");
+                        else if (menu_sel_ == 2) start_world(GameScreen::WORLD_CASTLE, resolved_tier(GameScreen::WORLD_CASTLE), "SLETTERS.LEE");
+                        else if (menu_sel_ == 3) start_world(GameScreen::PRACTICE, resolved_tier(GameScreen::PRACTICE), "HWORDS.LEE");
                         else if (menu_sel_ == 4) screen_ = GameScreen::REPORT_CARD;
                         else if (menu_sel_ == 5) screen_ = GameScreen::PREFS;
                         return;
@@ -319,10 +329,10 @@ void Game::update(const InputState& in, float dt) {
                 audio_.play_sfx(&assets_.sfx_click);
             } else if (in.is_down(SwitchBtn::A)) {
                 audio_.play_sfx(&assets_.sfx_click);
-                if (menu_sel_ == 0) start_world(GameScreen::WORLD_OUTSIDE, DifficultyTier::TIER1_4BTN, "HLETTERS.LEE");
-                else if (menu_sel_ == 1) start_world(GameScreen::WORLD_UNDERWATER, DifficultyTier::TIER2_8BTN, "BWORDS.LEE");
-                else if (menu_sel_ == 2) start_world(GameScreen::WORLD_CASTLE, DifficultyTier::TIER3_12BTN, "SLETTERS.LEE");
-                else if (menu_sel_ == 3) start_world(GameScreen::PRACTICE, active_tier_, "HWORDS.LEE");
+                if (menu_sel_ == 0) start_world(GameScreen::WORLD_OUTSIDE, resolved_tier(GameScreen::WORLD_OUTSIDE), "HLETTERS.LEE");
+                else if (menu_sel_ == 1) start_world(GameScreen::WORLD_UNDERWATER, resolved_tier(GameScreen::WORLD_UNDERWATER), "BWORDS.LEE");
+                else if (menu_sel_ == 2) start_world(GameScreen::WORLD_CASTLE, resolved_tier(GameScreen::WORLD_CASTLE), "SLETTERS.LEE");
+                else if (menu_sel_ == 3) start_world(GameScreen::PRACTICE, resolved_tier(GameScreen::PRACTICE), "HWORDS.LEE");
                 else if (menu_sel_ == 4) screen_ = GameScreen::REPORT_CARD;
                 else if (menu_sel_ == 5) screen_ = GameScreen::PREFS;
             } else if (in.is_down(SwitchBtn::PLUS)) {
@@ -361,8 +371,9 @@ void Game::update(const InputState& in, float dt) {
 
             if (screen_ == GameScreen::PRACTICE && active_tier_ != DifficultyTier::TIER3_12BTN) {
                 if (in.is_down(SwitchBtn::R)) {
-                    active_tier_ = static_cast<DifficultyTier>((static_cast<int>(active_tier_) + 1) % 3);
-                    start_world(GameScreen::PRACTICE, active_tier_, "HWORDS.LEE");
+                    practice_tier_ = static_cast<DifficultyTier>((static_cast<int>(active_tier_) + 1) % 3);
+                    if (tier_mode_ != 0) tier_mode_ = static_cast<int>(practice_tier_) + 1;
+                    start_world(GameScreen::PRACTICE, practice_tier_, "HWORDS.LEE");
                     break;
                 }
             }
@@ -676,7 +687,10 @@ void Game::update(const InputState& in, float dt) {
                 if (pref_sel_ == 0) save_.character = (save_.character + (in.nav_left ? 2 : 1)) % 3;
                 else if (pref_sel_ == 1) { save_.music_on = !save_.music_on; audio_.set_music_enabled(save_.music_on != 0); }
                 else if (pref_sel_ == 2) { save_.sfx_on = !save_.sfx_on; audio_.set_sfx_enabled(save_.sfx_on != 0); }
-                else if (pref_sel_ == 3) active_tier_ = static_cast<DifficultyTier>((static_cast<int>(active_tier_) + (in.nav_left ? 2 : 1)) % 3);
+                else if (pref_sel_ == 3) {
+                    tier_mode_ = (tier_mode_ + (in.nav_left ? 3 : 1)) % 4;
+                    if (tier_mode_ > 0) practice_tier_ = static_cast<DifficultyTier>(tier_mode_ - 1);
+                }
                 write_save();
             }
             if (in.is_down(SwitchBtn::B) || in.is_down(SwitchBtn::PLUS)) {
@@ -809,11 +823,16 @@ void Game::render_main_menu() {
     fb_.draw_rect(r.x - 1, r.y - 1, r.w + 2, r.h + 2, glow);
     fb_.draw_rect(r.x - 2, r.y - 2, r.w + 4, r.h + 4, glow);
 
+    auto tier_label = [](DifficultyTier t) -> const char* {
+        if (t == DifficultyTier::TIER1_4BTN) return "4 BTN: A B X Y";
+        if (t == DifficultyTier::TIER2_8BTN) return "8 BTN: + DPAD";
+        return "12 BTN: FULL";
+    };
     const char* title_lines[6][3] = {
-        {"1. OUTSIDE",  "BEGINNER",   "4 BTN: A B X Y"},
-        {"2. WATER",    "INTERMED.",  "8 BTN: + DPAD"},
-        {"3. CASTLE",   "ADVANCED",   "12 BTN: FULL"},
-        {"4. PRACTICE", "CHALKBOARD", "PAD DIAGRAM"},
+        {"1. OUTSIDE",  "BEGINNER",   tier_label(resolved_tier(GameScreen::WORLD_OUTSIDE))},
+        {"2. WATER",    "INTERMED.",  tier_label(resolved_tier(GameScreen::WORLD_UNDERWATER))},
+        {"3. CASTLE",   "ADVANCED",   tier_label(resolved_tier(GameScreen::WORLD_CASTLE))},
+        {"4. PRACTICE", "CHALKBOARD", tier_label(resolved_tier(GameScreen::PRACTICE))},
         {"5. REPORT",   "PROGRESS",   "BEST SCORES"},
         {"OPTIONS",     "CHARACTER",  "AUDIO & TIER"}
     };
@@ -1188,13 +1207,14 @@ void Game::render_prefs() {
     fb_.fill_rect_alpha(36, 28, 248, 144, 0xFF141828, 230);
     fb_.draw_rect(36, 28, 248, 144, 0xFF4FC3F7);
     fb_.draw_text(assets_.font5, "OPTIONS", 126, 36, 0xFFFFE040);
-    const char* tname = (active_tier_ == DifficultyTier::TIER1_4BTN) ? "4-BTN (A/B/X/Y)" :
-                        (active_tier_ == DifficultyTier::TIER2_8BTN) ? "8-BTN (+DPAD)" : "12-BTN (FULL)";
+    const char* tname = (tier_mode_ == 0) ? "AUTO (4/8/12)" :
+                        (tier_mode_ == 1) ? "4-BTN (A/B/X/Y)" :
+                        (tier_mode_ == 2) ? "8-BTN (+DPAD)" : "12-BTN (FULL)";
     char lines[4][64];
     std::snprintf(lines[0], sizeof(lines[0]), "CHARACTER : %s", active_char_name());
     std::snprintf(lines[1], sizeof(lines[1]), "MUSIC BGM : %s", save_.music_on ? "ON" : "OFF");
     std::snprintf(lines[2], sizeof(lines[2]), "SFX/VOICE : %s", save_.sfx_on ? "ON" : "OFF");
-    std::snprintf(lines[3], sizeof(lines[3]), "PRACTICE  : %s", tname);
+    std::snprintf(lines[3], sizeof(lines[3]), "BTN MODE  : %s", tname);
     for (int i = 0; i < 4; ++i) {
         if (pref_sel_ == i) fb_.fill_rect_alpha(48, 64 + i * 22 - 3, 224, 15, 0xFF284880, 200);
         fb_.draw_mini_text(lines[i], 56, 64 + i * 22, (pref_sel_ == i) ? 0xFFFFE040 : 0xFFE0E8F0);

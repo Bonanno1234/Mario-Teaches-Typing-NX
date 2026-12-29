@@ -93,6 +93,7 @@ private:
     char active_char_prefix() const;
     const char* active_char_name() const;
     const Sprite* get_idle_sprite(int tick) const;
+    DifficultyTier resolved_tier(GameScreen world) const;
 
     void render_logo_1to1();
     void render_greet_1to1();
@@ -129,6 +130,8 @@ private:
     int pref_sel_ = 0;
     int pause_sel_ = 0;
 
+    int tier_mode_ = 0; // 0=AUTO (4/8/12), 1=4-BTN, 2=8-BTN, 3=12-BTN
+    DifficultyTier practice_tier_ = DifficultyTier::TIER1_4BTN;
     DifficultyTier active_tier_ = DifficultyTier::TIER1_4BTN;
     std::vector<SwitchBtn> sequence_;
     size_t seq_index_ = 0;

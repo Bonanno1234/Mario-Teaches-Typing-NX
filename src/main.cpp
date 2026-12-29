@@ -35,7 +35,7 @@ static void show_missing_assets_screen() {
     consoleInit(nullptr);
     std::printf("\n\n");
     std::printf("  ========================================================\n");
-    std::printf("   MARIO TEACHES TYPING NX (v4.4.4)\n");
+    std::printf("   MARIO TEACHES TYPING NX (v4.4.5)\n");
     std::printf("   Ported and Remastered by Bonano\n");
     std::printf("  ========================================================\n\n");
     std::printf("   Original 1992 MS-DOS game files were not found!\n\n");
