@@ -1,3 +1,5 @@
+<img width="1280" height="720" alt="2030042917594300" src="https://github.com/user-attachments/assets/113adfa1-fe6e-48d4-92b8-500fa0cfa2fb" />
+
 # Mario Teaches Typing NX
 
 **Ported and Remastered by Bonano**
@@ -25,6 +27,8 @@ A standalone, native C++17 Nintendo Switch (`libnx`) engine reimplementation of 
   - Includes **Practice Chalkboard**, **Report Card**, **Options**, and **Controller Guide**.
 - **Crisp Native 1280×720 Rendering**:
   - Nearest-neighbor 320×200 → 960×720 centered 4:3 output directly via `libnx` linear framebuffer.
+
+<img width="1280" height="720" alt="2030042918263700" src="https://github.com/user-attachments/assets/faaf46ae-7600-4010-805a-a818ad140676" />
 
 ### Installation (Nintendo Switch)
 
