@@ -1,0 +1,13 @@
+CXX      := g++
+CXXFLAGS := -std=c++17 -O2 -Wall -Wextra $(shell pkg-config --cflags sdl2)
+LDFLAGS  := $(shell pkg-config --libs sdl2) -lm
+SRCS     := src/main.cpp src/input.cpp src/assets.cpp src/audio.cpp src/button_icons.cpp src/game.cpp
+TARGET   := MarioTypingNX_linux
+
+all: $(TARGET)
+
+$(TARGET): $(SRCS)
+	$(CXX) $(CXXFLAGS) -o $@ $(SRCS) $(LDFLAGS)
+
+clean:
+	rm -f $(TARGET)
