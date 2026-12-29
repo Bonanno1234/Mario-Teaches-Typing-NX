@@ -1,3 +1,5 @@
+<img width="1280" height="720" alt="2030042917594300" src="https://github.com/user-attachments/assets/04ff56a4-aa61-4733-b0e6-d79bfd6d2bbe" />
+
 # Mario Teaches Typing NX
 
 **Ported and Remastered by Bonano**
@@ -42,6 +44,8 @@ A standalone, native C++17 Nintendo Switch (`libnx`) engine reimplementation of 
 4. Launch **Mario Teaches Typing NX** from the Homebrew Menu.
 
 *(If the `data/` folder is missing, the app displays a clear on-screen prompt instead of crashing.)*
+
+<img width="1280" height="720" alt="2030042918263700" src="https://github.com/user-attachments/assets/6e15b3ea-bf45-437b-a512-57752ebbc6f0" />
 
 ### Building from Source
 
