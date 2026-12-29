@@ -1,5 +1,3 @@
-<img width="1280" height="720" alt="2030042917594300" src="https://github.com/user-attachments/assets/113adfa1-fe6e-48d4-92b8-500fa0cfa2fb" />
-
 # Mario Teaches Typing NX
 
 **Ported and Remastered by Bonano**
@@ -28,13 +26,11 @@ A standalone, native C++17 Nintendo Switch (`libnx`) engine reimplementation of 
 - **Crisp Native 1280×720 Rendering**:
   - Nearest-neighbor 320×200 → 960×720 centered 4:3 output directly via `libnx` linear framebuffer.
 
-<img width="1280" height="720" alt="2030042918263700" src="https://github.com/user-attachments/assets/faaf46ae-7600-4010-805a-a818ad140676" />
-
 ### Installation (Nintendo Switch)
 
 > **Important**: No copyrighted 1992 game files are included in this repository or in the GitHub Release `.nro`. You must provide your own legally owned copy of **Mario Teaches Typing V1.1 (1992, MS-DOS)**.
 
-1. Download the clean release `MarioTypingNX.nro` (or `MarioTypingNX-v4.4.4-Switch-Clean.zip`) from **Releases**.
+1. Download the clean release `MarioTypingNX.nro` (or `MarioTypingNX-v4.4.5-Switch-Clean.zip`) from **Releases**.
 2. Copy `MarioTypingNX.nro` to your Switch SD card:
    ```text
    sdmc:/switch/MarioTypingNX/MarioTypingNX.nro
@@ -98,7 +94,7 @@ Bản port & remaster native viết bằng C++17 thuần (`libnx`) cho **Nintend
 
 > **Lưu ý bản quyền**: Repo này và file `.nro` phát hành trên GitHub **không bao gồm** dữ liệu game bản quyền năm 1992. Bạn cần tự chép các file từ bản **Mario Teaches Typing V1.1 (1992, MS-DOS)** hợp pháp của mình.
 
-1. Tải file sạch `MarioTypingNX.nro` (hoặc `MarioTypingNX-v4.4.4-Switch-Clean.zip`) ở mục **Releases**.
+1. Tải file sạch `MarioTypingNX.nro` (hoặc `MarioTypingNX-v4.4.5-Switch-Clean.zip`) ở mục **Releases**.
 2. Chép `MarioTypingNX.nro` vào thẻ nhớ Switch theo đường dẫn:
    ```text
    sdmc:/switch/MarioTypingNX/MarioTypingNX.nro

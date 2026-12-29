@@ -18,7 +18,7 @@ INCLUDES    := src
 
 APP_TITLE   := Mario Teaches Typing NX
 APP_AUTHOR  := Ported and Remastered by Bonano
-APP_VERSION := 4.4.4
+APP_VERSION := 4.4.5
 APP_ICON    := icon.jpg
 
 # Optional: if you place your own DOS files in romfs/, they will be embedded automatically.
